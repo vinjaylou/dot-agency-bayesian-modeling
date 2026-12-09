@@ -9,10 +9,10 @@ git add .
 git commit -m "Initial Bayesian motion model and survey"
 ```
 
-Create a new empty repository on GitHub called `dot-agency-bayesian`. Then:
+Create a new empty repository on GitHub called `dot-agency-bayesian-modeling`. Then:
 
 ```bash
-git remote add origin https://github.com/YOURUSERNAME/dot-agency-bayesian.git
+git remote add origin https://github.com/YOURUSERNAME/dot-agency-bayesian-modeling.git
 git push -u origin main
 ```
 
