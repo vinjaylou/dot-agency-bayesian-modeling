@@ -1,0 +1,33 @@
+# OPTIONAL hosting for the participant-facing static survey only.
+# GitHub repo Settings -> Pages -> Source: GitHub Actions, then run this workflow.
+# This does NOT centrally collect any participant responses. Each respondent must
+# return their own downloaded CSV via the researcher's approved channel.
+name: Publish participant survey to GitHub Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'survey/**'
+      - '.github/workflows/pages.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: './survey'
+      - id: deployment
+        uses: actions/deploy-pages@v4

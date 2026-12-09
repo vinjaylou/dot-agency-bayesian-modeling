@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving Dot Perception — Class Pilot</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,Arial,sans-serif;color:#1c2534;background:#f3f5f9}body{margin:0 auto;max-width:730px;padding:24px}.panel{background:white;border:1px solid #dbe2ee;border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 2px 12px #0b20340a}h1{font-size:27px}p{line-height:1.6}.subtle{color:#536272;font-size:14px}img{display:block;max-width:100%;width:420px;aspect-ratio:1;object-fit:contain;margin:14px auto;border-radius:8px}button{background:#174d88;color:white;border:0;border-radius:8px;padding:12px 17px;font-size:16px;cursor:pointer}button:disabled{opacity:.5}input[type=range]{width:100%}input[type=text],textarea{font:inherit;max-width:95%;padding:9px;border:1px solid #cdd6e2;border-radius:7px}textarea{width:100%;box-sizing:border-box}label{display:block;margin:15px 0 8px}.steps{font-weight:650}#trial,#done{display:none}#start button{margin-top:12px}</style>
+</head><body><h1>Moving Dot Perception</h1><p class="subtle">Short anonymous class pilot · 12 animations · about 4–6 minutes</p>
+<div class="panel" id="start"><p>You'll watch short animations of a dot moving between two stationary yellow markers. For each video, rate whether its motion seems like that of a purposeful agent or an inanimate physical object. There are no right answers.</p><p>Participation is voluntary. Please participate only if you are 18 or older and the course instructor has approved the recruitment procedure. Do not include names or personal details. Your answers may be summarized in a course report; you may stop at any time before submitting. This survey saves responses <strong>only to a CSV file downloaded on your device</strong>—it does not send data to a server. Please return the file using the method specified by the student researcher.</p><label><input type="checkbox" id="consent"> I agree to participate and am 18 or older.</label><button id="begin">Begin</button></div>
+<div class="panel" id="trial"><div id="progress" class="steps"></div><img id="clip" alt="Animated moving blue dot between two yellow stationary landmarks"><button type="button" id="replay">Replay animation</button><label for="prob"><strong>How likely is the moving dot to be an intentional agent rather than an inanimate physical object?</strong></label><input id="prob" type="range" min="0" max="100" step="1" value="50"><p>Probability: <strong id="probText">50%</strong> &nbsp; <span class="subtle">0 = definitely object · 50 = unsure · 100 = definitely agent</span></p><label for="comment">Optional: What aspect of its motion influenced your answer?</label><textarea id="comment" rows="2" maxlength="300" placeholder="Optional short comment"></textarea><p class="subtle">Move the slider at least once to record your response, even if you want to answer 50.</p><button id="next" disabled>Record rating & next</button></div>
+<div class="panel" id="done"><h2>Thanks for participating.</h2><p>Your anonymous responses will download as a CSV file. Please return that file to the researcher. If the download did not work, use the button below.</p><button id="download">Download my CSV again</button></div>
+<script>
+const STIMULI = [{"stimulus_id":"S01","gif_path":"assets/S01.gif"},{"stimulus_id":"S02","gif_path":"assets/S02.gif"},{"stimulus_id":"S03","gif_path":"assets/S03.gif"},{"stimulus_id":"S04","gif_path":"assets/S04.gif"},{"stimulus_id":"S05","gif_path":"assets/S05.gif"},{"stimulus_id":"S06","gif_path":"assets/S06.gif"},{"stimulus_id":"S07","gif_path":"assets/S07.gif"},{"stimulus_id":"S08","gif_path":"assets/S08.gif"},{"stimulus_id":"S09","gif_path":"assets/S09.gif"},{"stimulus_id":"S10","gif_path":"assets/S10.gif"},{"stimulus_id":"S11","gif_path":"assets/S11.gif"},{"stimulus_id":"S12","gif_path":"assets/S12.gif"}];
+let trials = [...STIMULI], index=0, records=[], startMs=0, sessionId='P-'+Math.random().toString(36).slice(2,10), touched=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const $=x=>document.getElementById(x);
+$('begin').onclick=()=>{if(!$('consent').checked){alert('Please confirm consent and age eligibility.');return;}
+  if(!trials.length){alert('No clips found. Generate the stimuli and reload the page.');return;}
+  shuffle(trials);$('start').style.display='none';$('trial').style.display='block';show();};
+function show(){const s=trials[index];$('progress').textContent=`Animation ${index+1} of ${trials.length}`;
+  $('clip').src=s.gif_path+'?replay='+Date.now();$('prob').value='50';$('probText').textContent='50%';$('comment').value='';
+  touched=false;$('next').disabled=true;startMs=performance.now();}
+$('replay').onclick=()=>{$('clip').src=trials[index].gif_path+'?replay='+Date.now();};
+$('prob').oninput=()=>{touched=true;$('next').disabled=false;$('probText').textContent=$('prob').value+'%';};
+$('next').onclick=()=>{if(!touched)return;records.push({participant_id:sessionId,stimulus_id:trials[index].stimulus_id,agent_probability: +$('prob').value,trial_order:index+1,response_time_ms:Math.round(performance.now()-startMs),comment:$('comment').value.trim(),data_origin:'human'});
+  index++;if(index<trials.length){show();}else{$('trial').style.display='none';$('done').style.display='block';downloadCSV();}};
+function csvEscape(x){const s=String(x??'');return /[",\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;}
+function downloadCSV(){const keys=['participant_id','stimulus_id','agent_probability','trial_order','response_time_ms','comment','data_origin'];
+  const lines=[keys.join(','),...records.map(r=>keys.map(k=>csvEscape(r[k])).join(','))];const blob=new Blob([lines.join('\n')+'\n'],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dot_ratings_'+sessionId+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('download').onclick=downloadCSV;
+</script></body></html>

@@ -1,0 +1,98 @@
+[
+  {
+    "stimulus_id": "S01",
+    "source_family": "physical",
+    "generation_process": "physical",
+    "seed": 1201,
+    "n_frames": 45,
+    "gif_path": "assets/S01.gif"
+  },
+  {
+    "stimulus_id": "S02",
+    "source_family": "physical",
+    "generation_process": "physical",
+    "seed": 1202,
+    "n_frames": 45,
+    "gif_path": "assets/S02.gif"
+  },
+  {
+    "stimulus_id": "S03",
+    "source_family": "physical",
+    "generation_process": "physical",
+    "seed": 1203,
+    "n_frames": 45,
+    "gif_path": "assets/S03.gif"
+  },
+  {
+    "stimulus_id": "S04",
+    "source_family": "physical",
+    "generation_process": "physical",
+    "seed": 1204,
+    "n_frames": 45,
+    "gif_path": "assets/S04.gif"
+  },
+  {
+    "stimulus_id": "S05",
+    "source_family": "agent",
+    "generation_process": "agent",
+    "seed": 1205,
+    "n_frames": 45,
+    "gif_path": "assets/S05.gif"
+  },
+  {
+    "stimulus_id": "S06",
+    "source_family": "agent",
+    "generation_process": "agent",
+    "seed": 1206,
+    "n_frames": 45,
+    "gif_path": "assets/S06.gif"
+  },
+  {
+    "stimulus_id": "S07",
+    "source_family": "agent",
+    "generation_process": "agent",
+    "seed": 1207,
+    "n_frames": 45,
+    "gif_path": "assets/S07.gif"
+  },
+  {
+    "stimulus_id": "S08",
+    "source_family": "agent",
+    "generation_process": "agent",
+    "seed": 1208,
+    "n_frames": 45,
+    "gif_path": "assets/S08.gif"
+  },
+  {
+    "stimulus_id": "S09",
+    "source_family": "ambiguous",
+    "generation_process": "agent",
+    "seed": 1209,
+    "n_frames": 45,
+    "gif_path": "assets/S09.gif"
+  },
+  {
+    "stimulus_id": "S10",
+    "source_family": "ambiguous",
+    "generation_process": "agent",
+    "seed": 1210,
+    "n_frames": 45,
+    "gif_path": "assets/S10.gif"
+  },
+  {
+    "stimulus_id": "S11",
+    "source_family": "ambiguous",
+    "generation_process": "physical",
+    "seed": 1211,
+    "n_frames": 45,
+    "gif_path": "assets/S11.gif"
+  },
+  {
+    "stimulus_id": "S12",
+    "source_family": "ambiguous",
+    "generation_process": "physical",
+    "seed": 1212,
+    "n_frames": 45,
+    "gif_path": "assets/S12.gif"
+  }
+]

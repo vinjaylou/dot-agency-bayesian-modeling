@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.DS_Store
+outputs/*
+!outputs/.gitkeep
+# Never commit real participant-level data
+/data/human/*
+!/data/human/README.md
+# Synthetic data may be regenerated; do not accidentally mix with human data.
+/data/synthetic/*.csv
