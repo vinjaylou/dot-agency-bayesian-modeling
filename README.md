@@ -3,113 +3,106 @@
 
 Final project for MIT 9.66 / 6.4120 — Computational Cognitive Science
 
-[Read the full research paper (PDF)](paper/Bayesian_Agency_Perception.pdf)
+[Research paper (PDF)](paper/Bayesian_Agency_Perception.pdf)
 
-This project investigates how humans distinguish intentional agency from physical motion using Bayesian model comparison, simulated trajectories, and a behavioral experiment involving 10 participants and 120 judgments.
+What makes a moving dot look like it has a goal? This Python project compares two explanations for the same motion. A dot could be pushed by a steady force, or it could be steering toward a target. In a behavioral pilot, 10 participants rated 12 animations each, yielding 120 judgments of perceived agency.
 
-![Model predictions vs. human judgments](figures/figure2_model_human.pdf)
+## Key findings
 
-## Research question
+Across the 12 animations, the model’s probability of agency correlated moderately with the mean human rating (Pearson *r* = .439). When each was classified using a 50% threshold, they agreed on **6 of 12 clips**.
 
-> **Do people's judgments that a moving dot is an intentional agent, rather than a physical object, track the relative Bayesian evidence of two generative motion models? And how sensitive is that inference to prior beliefs about agency and assumptions about rational goal pursuit versus external physical forces?**
+Clip S04 illustrates the gap. The model assigned a **2.5%** probability of agency, while participants gave it an average rating of **55.8%**. Motion that the model could readily explain through physical forces still looked purposeful to some observers.
 
-This is a **course-sized simplification**, not a reproduction of the sophisticated models in Shu et al. (2021) or Ying et al. (2026). The deliverable implements three linked models, 12 controlled animations, a participant survey, real-data validation and analysis, a pre-specified sensitivity analysis, plots, and tests.
+<p align="center">
+  <img src="figures/figure2_model_human.png"
+       alt="Model predictions vs. human judgments"
+       width="550">
+</p>
 
-## Three models (all implemented)
+*Figure: Each point represents one animation. Points above the diagonal indicate that participants rated the dot as more likely to be an agent than the model predicted.*
 
-1. **Physical-object generative model (`M_P`)**: inertia/drag, an unknown *constant external force* `F` (a simplified wind model), and Gaussian motion noise. We analytically marginalize over `F ~ Normal(0, tau² I)`.
-2. **Intentional-agent generative model (`M_A`)**: a latent desired goal (one of two visible landmarks), a noisy subjective belief about its location, a bounded goal-directed acceleration policy, inertia, and Gaussian action noise. We marginalize over both possible goals and nine weighted possible belief offsets. Agent action-noise controls policy precision (a simplified rationality manipulation).
-3. **Bayesian model-comparison model (`M_mix`)**: uses each model's **marginal trajectory likelihood** and explicit prior `P(agent)` to produce `P(agent | observed trajectory)`, directly comparable with people's 0–100 judgments. Vary prior odds `0.2,0.5,0.8`, agent action noise, and physical force prior to test sensitivity.
+## How the models work
 
-The four computationally borderline clips (S09–S12) were chosen to have near-zero log Bayes factors under the **fixed baseline model** before human data collection. They are not guaranteed to feel ambiguous to people; selecting them is an experimental design decision, not a validation result.
+1. **Physical object.** Inertia, drag, a constant external force, and Gaussian noise determine motion. The model integrates over possible forces analytically.
+2. **Goal-directed agent.** The agent wants to reach one of two visible landmarks and has an imperfect belief about its location. It accelerates toward that perceived location with some action noise. The model averages over both goals and nine weighted location offsets.
+3. **Bayesian comparison.** The model combines the likelihood of the observed trajectory under each explanation with a prior probability of agency to estimate the posterior probability of agency. Both models condition on the first displacement.
 
-**Important:** The agent belief is a noisy private *perceived goal location*, not a full POMDP or theory-of-mind planner. The physical model includes only constant forces plus drag, not gravity, collisions, oscillators, or moving force fields. A full paper reproduction is intentionally out of scope. The first observed displacement is conditioned on and is not scored under either model.
+The sensitivity analysis varied the prior probability of agency (0.2, 0.5, or 0.8), the amount of action noise, and the range of plausible physical forces. These comparisons show how assumptions change the model’s interpretation of identical motion. The study did not measure participants’ own prior beliefs.
 
-## Quick start — Python 3.10+
+## Study design
+
+Participants viewed the animations in random order and rated the probability of agency from 0 to 100. The survey also recorded response time and allowed optional comments. Responses were saved locally as CSV files and returned separately.
+
+Four clips (S09–S12) were selected before data collection because the baseline model gave nearly equal support to both explanations. Whether people also found these clips ambiguous was an empirical question. With 10 participants and 12 selected clips, the findings are exploratory.
+
+## Quick start
+
+Python 3.10 or later is required. The following commands run from the repository root in a virtual environment.
 
 ```bash
-# From the repository root:
-python -m venv .venv
-# Mac/Linux: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e '.[test]'
-pytest -q
-
-# Generate the 12 GIFs, trajectories, survey page, prediction tables and plots
+python -m pip install -e ".[test]"
+python -m pytest -q
 python -m motion_project.cli all
-
-# Open survey/index.html in a browser to pilot the study.
-# Each participant downloads an anonymous CSV to return to you.
-
-# Once you have real participant CSVs, copy them into data/human/ then run:
-python -m motion_project.cli analyze-human --human-dir data/human
 ```
 
-Note: in PowerShell, quote `'.[test]'` normally; in bash, the same command works. Installing packages requires internet. If already in a preconfigured environment, set `PYTHONPATH=src` and run `python -m motion_project.cli ...`.
+The `all` command generates the stimuli, model predictions, and a demonstration with simulated ratings. The survey runs locally in a browser from `survey/index.html`.
 
-### Optional public survey hosting (GitHub Pages)
-
-See [`docs/GITHUB_SETUP.md`](docs/GITHUB_SETUP.md). Push this repository to your own GitHub repository. Under **Settings → Pages**, choose **GitHub Actions** as the source; run the optional `Publish participant survey to GitHub Pages` workflow. It publishes **only `survey/`**, without revealing `assets/manifest.json` or the generating-condition labels. Your public participant URL will have a GitHub Pages pattern such as `https://YOURNAME.github.io/YOURREPO/`. The published survey remains **collection-free**: every participant downloads a CSV and sends it separately to you. Never assume a GitHub Pages click records a response automatically. If you have no way to collect exports, use an approved managed form instead. Check your course's research/consent guidance before distributing.
-
-### Commands
-
-| Command | Result |
+| CLI command | Result |
 |---|---|
-| `generate` | 12 fixed-seed trajectories/GIFs plus offline anonymous survey |
-| `models` | physical/agent log evidence, mixture posterior, sensitivity grid, 4 figures |
-| `demo` | **synthetic data only**, to debug workflow — not participant results |
-| `analyze-human --human-dir data/human` | validates genuine CSVs, creates comparisons, metrics and 6 figures |
-| `all` | `generate` + `models` + `demo` (no fabricated human results) |
+| `generate` | Generates 12 fixed-seed trajectories, GIFs, and the survey page |
+| `models` | Computes model evidence, posterior probabilities, and sensitivity results in `outputs/models_only/` |
+| `demo` | Runs the comparison with simulated ratings in `outputs/demo_simulated/` |
+| `analyze-human --human-dir data/human` | Validates participant CSVs and writes comparisons to `outputs/real_study/` |
 
-`outputs/models_only/` holds the model-only results; `outputs/demo_simulated/` holds example comparisons with **simulated** responses; `outputs/real_study/` is created **only if** you provide genuine human responses.
+### Data availability
 
-## Collecting real participants
+Individual participant responses are private. The public workflow reproduces model predictions and demonstrates the analysis with synthetic data. Recreating the human comparisons and paper figures requires access to the participant CSVs.
 
-Read [`docs/HUMAN_STUDY.md`](docs/HUMAN_STUDY.md) before recruiting. The survey is `survey/index.html`, which references GIFs in `survey/assets/`; it is fully usable offline. No data are transmitted or collected centrally. Every participant must download their result CSV and send it to the researcher through an approved channel (or complete it on the researcher's computer with a pre-agreed procedure). This avoids requiring a paid server, but does require manual collection.
-
-- Keep participant codes anonymous; do not request names, emails, or private demographic data.
-- Randomized trial order, identical display style, and visible goals in ALL animations.
-- The survey records 0–100 agency rating, response time, and an optional explanation.
-- Binary classification is definable as `rating > 50`: uncertain `rating = 50` is neither agent nor object.
-- Don't interpret the simulation origin as the "true" psychological category: **the question is whether humans interpret it as an agent**.
-- With 10–15 participants these are exploratory descriptive comparisons, not strong population claims.
+```bash
+python -m motion_project.cli analyze-human --human-dir data/human
+python -m motion_project.paper_figures
+```
 
 ## Project directory
 
 ```text
 src/motion_project/
-  models.py     physical model; agent model; Bayesian mixture; sensitivity
-  stimuli.py    trajectory generation, rendering, survey integration
-  analysis.py   validation, figures, human comparisons, simulated demonstration
-  cli.py        command-line workflows
+  models.py              Physical and agent models, Bayesian inference, sensitivity
+  stimuli.py             Trajectory generation, rendering, survey integration
+  analysis.py            Data validation, human comparisons, evaluation metrics
+  paper_figures.py       Publication-quality figure generation
+  cli.py                 Command-line workflows
+
 survey/
-  survey_template.html    local consent + anonymized ratings + CSV exporter
-  index.html              generated by `generate` (ready to open)
-  assets/                 12 GIFs copied by `generate`
+  survey_template.html   Consent, agency ratings, and CSV export
+  index.html             Generated participant-facing survey
+  assets/                12 animated stimuli
+
 assets/
-  manifest.json           full researcher-only metadata (NEVER show to participants)
-  animations/             GIF originals
-  trajectories/           sampled positions + landmarks (.npz)
-data/human/               real pilot CSV files: .gitignored
- data/synthetic/           simulated demonstration CSV only
-outputs/                   figures and tables (generated, .gitignored)
-figures/                   figures and tables used in paper
-paper/                     conference-style writeup
-tests/                     numerical/marginalization/validation/end-to-end tests
+  manifest.json          Stimulus metadata and generating parameters
+  animations/            Original GIF animations
+  trajectories/          Sampled positions and landmarks (.npz)
+
+data/
+  synthetic/             Generated demo responses
+  human/                 Private participant responses (gitignored)
+
+outputs/                 Generated analysis results (gitignored)
+figures/                 Publication figures and README visualization
+paper/                   Final research paper
+tests/                   Numerical, model, and validation tests
+
 docs/
-  RESEARCH_QUESTION.md, HUMAN_STUDY.md, MODEL_DETAILS.md,
-  REPORT_TEMPLATE.md, 24_HOUR_CHECKLIST.md, GITHUB_SETUP.md
+  RESEARCH_QUESTION.md   Research motivation and hypotheses
+  HUMAN_STUDY.md         Experimental design and procedure
+  MODEL_DETAILS.md       Mathematical formulation and assumptions
 ```
 
-## What to report
-
-Model output is **posterior probability under a simplified model**. Human output is **self-reported agency likelihood**. Compare mean responses per stimulus to predicted posterior probabilities, Pearson/Spearman (exploratory), MAE/RMSE, response distributions, and uncertainty (SEM). Figures 1–4 show trajectories, Bayes factors, prior sensitivity, and assumption sensitivity. Figures 5–6 compare with people once genuine CSVs are supplied.
-
-The figure `02_log_bayes_factors.png` is the cleanest evidence to quantify *which model better explains each animation and by how much*. `03_prior_sensitivity.png` directly addresses how prior beliefs influence interpretation. **Don't tune parameters or stimulus categories against participant ratings and then call the same data a held-out test.**
-
-## Sources and novelty
+## References
 
 - Shu, T., Peng, Y., Zhu, S.-C., & Lu, H. (2021). *A unified psychological space for human perception of physical and social events*. Cognitive Psychology, 128, 101398. https://doi.org/10.1016/j.cogpsych.2021.101398
 - Ying, L., Huang, A. Y., Netanyahu, A., Barbu, A., Katz, B., Tenenbaum, J. B., & Shu, T. (2026). *Grounding social perception in intuitive physics*. arXiv:2603.27410. https://arxiv.org/abs/2603.27410
 
-Both motivate competing explanations for sparse motion, but **the simplified equations, 12 stimuli, controlled prior comparisons, and study design here are original course-project constructions**. Consult the papers for their more sophisticated inverse planning, physical environments, and social interactions. Acknowledge AI assistance to the extent required by the course.
+## Acknowledgments
+
+ChatGPT assisted with code development, debugging, and data visualization.
