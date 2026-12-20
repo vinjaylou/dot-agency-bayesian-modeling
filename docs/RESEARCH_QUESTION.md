@@ -1,15 +1,15 @@
-# Research question and operational hypotheses
+# Research question and predictions
 
-**Research question (specific):** How accurately does the posterior support for an intentional goal-directed motion model versus a stochastic physical-force model predict how likely observers are to perceive a moving dot as an agent? How do changes in the prior probability of agency, agent action precision, and assumed physical-force variability affect that inference, particularly for ambiguous trajectories?
+How closely do people's judgments of agency track Bayesian evidence for goal-directed motion? How sensitive are the model's judgments to its prior probability of agency, action noise, and assumptions about physical forces?
 
-**Study outcome:** for each of 12 short videos, human observer rates `P(agent)` as a 0–100 slider. The Bayesian model outputs numerical `P(agent | trajectory)` for those *identical observed positions*. Model decision = posterior > 0.5; human decision = mean rating > 50; subjective confidence proxy = distance from 50.
+## Predictions
 
-**H1, comparative evidence:** Animations with larger positive agent-versus-physics log Bayes factors receive larger human agency ratings than animations with negative factors. This is a testable quantitative model–human relationship, not merely "context matters".
+1. **Human judgments.** Clips with stronger evidence for goal pursuit should receive higher mean agency ratings. Each of the 12 clips contributes one observation to the correlation.
+2. **Prior probability.** Raising the agency prior from 0.2 to 0.8 increases the posterior for a fixed trajectory. The largest change occurs when the two models give equal likelihoods. This prediction follows from Bayes' rule. The study did not elicit participants' priors.
+3. **Motion assumptions.** Changing action noise or the range of plausible external forces may shift the evidence toward either explanation. The direction depends on the trajectory.
 
-**H2, priors:** For a fixed trajectory, raising `P(agent)` from .2 to .8 raises its posterior agency probability. The effect on the posterior probability scale is greatest for trajectories near the decision boundary; strong likelihood ratios may override even large prior shifts. This is a property of the model, *not a demonstrated human prior effect* unless individual priors are elicited or manipulated in human participants.
+## Stimulus selection
 
-**H3, modeling assumptions:** Greater stochasticity in the agent's actions (lower policy precision) or greater flexibility of physical force hypotheses changes the log Bayes factor. The direction for a particular stimulus is an empirical computational result; no general monotonic performance improvement is assumed.
+Four clips favored physical motion and four favored goal pursuit under the baseline model. Four more (S09–S12) were selected for near-zero log Bayes factors before human ratings were collected. Two of these came from each generator. This design tests how people respond to model-balanced examples. It cannot estimate how often such examples arise in everyday motion.
 
-**Planned experimental contrasts:** 4 physical-object-generated clips, 4 intentional-agent-generated clips, and 4 additional clips **selected because the model explanations are close** (their baseline log Bayes factors are near zero). The final four are *computationally borderline*, not proven ambiguous for humans. The family is concealed from raters.
-
-**Preanalysis commitment:** report raw number of participants; all 12 mean ratings, standard errors, per-stimulus Bayesian probabilities, decision agreement, correlation, and MAE. Inspect failures rather than optimizing the model to the test judgments. Treat N≈10–15 as an exploratory pilot. Clearly distinguish model simulations from genuine human observations.
+[Study design](HUMAN_STUDY.md) · [Model equations](MODEL_DETAILS.md) · [Results](../README.md#key-findings)
