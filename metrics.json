@@ -1,0 +1,12 @@
+{
+  "data_kind": "REAL HUMAN RESPONSES",
+  "n_participants": 10,
+  "n_responses": 120,
+  "n_stimuli_with_ratings": 12,
+  "mae_ratings": 0.2938802399659338,
+  "rmse_ratings": 0.33974948208634126,
+  "decision_agreement_rate": 0.5,
+  "mean_absolute_confidence_difference": 0.5084908707473695,
+  "pearson_r": 0.4390328473549553,
+  "spearman_r": 0.46153846153846156
+}
