@@ -104,7 +104,3 @@ The figure `02_log_bayes_factors.png` is the cleanest evidence to quantify *whic
 - Ying, L., Huang, A. Y., Netanyahu, A., Barbu, A., Katz, B., Tenenbaum, J. B., & Shu, T. (2026). *Grounding social perception in intuitive physics*. arXiv:2603.27410. https://arxiv.org/abs/2603.27410
 
 Both motivate competing explanations for sparse motion, but **the simplified equations, 12 stimuli, controlled prior comparisons, and study design here are original course-project constructions**. Consult the papers for their more sophisticated inverse planning, physical environments, and social interactions. Acknowledge AI assistance to the extent required by the course.
-
-## Ethical and technical cautions
-
-Do not present synthetic data as human data. `data_origin` checks specifically reject doing so. No external survey service is connected: hosting and collection require your action. Before recruitment, check the course's approval/consent guidance. This repository is a working implementation and analysis scaffold, not a claim that human results already exist or that your pilot has adequate statistical power.
