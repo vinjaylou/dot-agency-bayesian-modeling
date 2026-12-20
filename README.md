@@ -1,6 +1,13 @@
-# Is It Alive? Bayesian Model Comparison of Moving-Dot Motion
+# When Does a Moving Dot Seem Intentional?
+### Bayesian Competition Between Physical and Goal-Directed Explanations
 
-**MIT 9.66 / 6.4120 final project**
+Final project for MIT 9.66 / 6.4120 — Computational Cognitive Science
+
+[Read the full research paper (PDF)](paper/Bayesian_Agency_Perception.pdf)
+
+This project investigates how humans distinguish intentional agency from physical motion using Bayesian model comparison, simulated trajectories, and a behavioral experiment involving 10 participants and 120 judgments.
+
+![Model predictions vs. human judgments](figures/figure2_model_human.pdf)
 
 ## Research question
 
@@ -86,6 +93,8 @@ assets/
 data/human/               real pilot CSV files: .gitignored
  data/synthetic/           simulated demonstration CSV only
 outputs/                   figures and tables (generated, .gitignored)
+figures/                   figures and tables used in paper
+paper/                     conference-style writeup
 tests/                     numerical/marginalization/validation/end-to-end tests
 docs/
   RESEARCH_QUESTION.md, HUMAN_STUDY.md, MODEL_DETAILS.md,
