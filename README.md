@@ -2,7 +2,7 @@
 
 **MIT 9.66 / 6.4120 final project**
 
-## Refined research question
+## Research question
 
 > **Do people's judgments that a moving dot is an intentional agent, rather than a physical object, track the relative Bayesian evidence of two generative motion models? And how sensitive is that inference to prior beliefs about agency and assumptions about rational goal pursuit versus external physical forces?**
 
