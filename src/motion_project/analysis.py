@@ -28,7 +28,7 @@ def load_ratings(folder: Path, *, allow_simulated: bool = False) -> pd.DataFrame
     if missing:
         raise ValueError(f"Rating data missing columns: {sorted(missing)}")
     expected = "SIMULATED_DO_NOT_REPORT_AS_HUMAN" if allow_simulated else "human"
-    if set(df["data_origin"].dropna().unique()) != {expected}:
+    if df["data_origin"].isna().any() or set(df["data_origin"].unique()) != {expected}:
         raise ValueError(f"Wrong data_origin; expected ONLY {expected}. Never mix synthetic and human observations.")
     if df["participant_id"].isna().any() or df["stimulus_id"].isna().any():
         raise ValueError("participant_id and stimulus_id are required")
