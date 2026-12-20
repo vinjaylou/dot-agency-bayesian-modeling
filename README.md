@@ -45,7 +45,7 @@ python -m pytest -q
 python -m motion_project.cli all
 ```
 
-The `all` command generates the stimuli, model predictions, and a demonstration with simulated ratings. The survey runs locally in a browser from `survey/index.html`.
+The `all` command generates the stimuli, model predictions, and a demonstration with simulated ratings. The [survey demo](survey/index.html) runs locally in a browser. It labels downloads `public_demo` so they cannot enter the human analysis. The synthetic demo generates 144 simulated ratings, separate from the 120 pilot judgments.
 
 | CLI command | Result |
 |---|---|
@@ -60,7 +60,7 @@ Individual participant responses are private. The public workflow reproduces mod
 
 ```bash
 python -m motion_project.cli analyze-human --human-dir data/human
-python -m motion_project.paper_figures
+python -m motion_project.paper_figures --output-dir outputs/paper_figures
 ```
 
 ## Project directory
@@ -74,8 +74,8 @@ src/motion_project/
   cli.py                 Command-line workflows
 
 survey/
-  survey_template.html   Consent, agency ratings, and CSV export
-  index.html             Generated participant-facing survey
+  survey_template.html   Local demo, agency ratings, and CSV export
+  index.html             Generated survey demo
   assets/                12 animated stimuli
 
 assets/
@@ -84,7 +84,7 @@ assets/
   trajectories/          Sampled positions and landmarks (.npz)
 
 data/
-  synthetic/             Generated demo responses
+  synthetic/             Generated demo responses (gitignored)
   human/                 Private participant responses (gitignored)
 
 outputs/                 Generated analysis results (gitignored)
@@ -93,6 +93,7 @@ paper/                   Final research paper
 tests/                   Numerical, model, and validation tests
 
 docs/
+  GITHUB_SETUP.md        Survey deployment and regeneration
   RESEARCH_QUESTION.md   Research motivation and hypotheses
   HUMAN_STUDY.md         Experimental design and procedure
   MODEL_DETAILS.md       Mathematical formulation and assumptions
