@@ -32,3 +32,13 @@ def test_missing_and_invalid_values(tmp_path):
 
 def test_correlation_guard():
     assert _safe_correlations([1,1,1],[2,3,4])['pearson_r'] is None
+
+
+def test_incomplete_origin_and_public_demo_are_excluded(tmp_path):
+    rows = pd.DataFrame(dict(participant_id=['P01', 'P01'], stimulus_id=['S01', 'S02'],
+                             agent_probability=[35, 80], data_origin=['human', None]))
+    for origin in (None, 'public_demo'):
+        rows.loc[1, 'data_origin'] = origin
+        rows.to_csv(tmp_path / 'ratings.csv', index=False)
+        with pytest.raises(ValueError, match='Wrong data_origin'):
+            load_ratings(tmp_path)
