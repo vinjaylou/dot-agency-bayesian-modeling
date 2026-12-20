@@ -31,3 +31,16 @@ def test_end_to_end_assets(tmp_path):
     assert gif.exists()
     with Image.open(gif) as im:
         assert im.n_frames>=40
+
+
+def test_public_survey_matches_template(tmp_path):
+    survey = Path(__file__).parents[1] / 'survey'
+    target = tmp_path / 'survey'
+    target.mkdir()
+    template = survey / 'survey_template.html'
+    (target / template.name).write_bytes(template.read_bytes())
+    manifest = json.loads((survey.parent / 'assets' / 'manifest.json').read_text(encoding='utf-8'))
+    render_survey(tmp_path, manifest)
+    html = (target / 'index.html').read_text(encoding='utf-8')
+    assert html == (survey / 'index.html').read_text(encoding='utf-8')
+    assert "data_origin:'public_demo'" in html
