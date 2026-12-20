@@ -11,3 +11,6 @@ outputs/*
 !/data/human/README.md
 # Synthetic data may be regenerated; do not accidentally mix with human data.
 /data/synthetic/*.csv
+# Survey exports and deidentified course files outside data/human/
+dot_ratings_*.csv
+ratings_P*.csv
